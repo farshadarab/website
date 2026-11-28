@@ -13,8 +13,8 @@ export function AboutSection({ onJumpContact }: AboutSectionProps) {
       className="border-b border-black/[0.06] bg-white py-16 lg:py-24"
     >
       <div className="mx-auto max-w-[1340px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left: Personal Narrative */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+          {/* Left: Personal Narrative + Education & Mentorship Cards */}
           <div className="lg:col-span-7">
             <p className="text-sm font-semibold text-[#3569F6]">About &amp; Credibility</p>
             <h2
@@ -31,37 +31,71 @@ export function AboutSection({ onJumpContact }: AboutSectionProps) {
                 </p>
               ))}
             </div>
+
+            {/* Education (Soft Blue) + Mentorship (Mint) */}
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="rounded-3xl border border-black/[0.06] bg-[#F3F6FB] p-5">
+                <div className="flex items-center gap-2.5 text-[#163B5B]">
+                  <GraduationCap className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <h3 className="text-base font-extrabold">Education</h3>
+                </div>
+                <ul className="mt-4 space-y-2.5 text-sm">
+                  {PROFILE.education.map((edu) => (
+                    <li
+                      key={`${edu.degree}-${edu.institution}`}
+                      className="rounded-2xl bg-white px-3.5 py-2.5"
+                    >
+                      <p className="font-bold text-[#111827]">{edu.degree}</p>
+                      <p className="mt-0.5 text-xs text-[#5B6675]">{edu.institution}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-3xl border border-[#20B6B0]/25 bg-[#EFF8F7] p-5">
+                <div>
+                  <div className="flex items-center gap-2.5 text-[#0F766E]">
+                    <Award className="h-5 w-5 shrink-0" aria-hidden="true" />
+                    <h3 className="text-base font-extrabold">Mentorship Recognition</h3>
+                  </div>
+                  <p className="mt-4 text-xl font-extrabold text-[#111827]">
+                    {PROFILE.mentorship.recognition}
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[#0F766E] tabular-nums">
+                    {PROFILE.mentorship.detail}
+                  </p>
+                </div>
+                <p className="mt-5 border-t border-[#20B6B0]/20 pt-3.5 text-xs leading-relaxed text-[#263747]">
+                  Advising product marketers, founders, and international career builders on
+                  positioning, go-to-market systems, and structured growth execution.
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Right: Education (Soft Blue) + Mentorship (Mint) */}
-          <div className="space-y-5 lg:col-span-5">
-            <div className="rounded-3xl border border-black/[0.06] bg-[#F3F6FB] p-6">
-              <div className="flex items-center gap-2.5 text-[#163B5B]">
-                <GraduationCap className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <h3 className="text-base font-extrabold">Education</h3>
+          {/* Right: Framed Editorial Portrait Card */}
+          <div className="lg:col-span-5">
+            <figure className="ge-card-shadow overflow-hidden rounded-3xl border border-black/[0.08] bg-[#FAF9F6] p-3">
+              <div className="overflow-hidden rounded-2xl bg-white">
+                <img
+                  src={PROFILE.photoUrl}
+                  alt={`${PROFILE.name}, ${PROFILE.role}`}
+                  className="aspect-square w-full object-cover object-top"
+                  loading="lazy"
+                />
               </div>
-              <ul className="mt-4 space-y-3 text-sm">
-                {PROFILE.education.map((edu) => (
-                  <li key={`${edu.degree}-${edu.institution}`} className="rounded-2xl bg-white p-3.5">
-                    <p className="font-bold text-[#111827]">{edu.degree}</p>
-                    <p className="mt-0.5 text-xs text-[#5B6675]">{edu.institution}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-3xl border border-[#20B6B0]/25 bg-[#EFF8F7] p-6">
-              <div className="flex items-center gap-2.5 text-[#0F766E]">
-                <Award className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <h3 className="text-base font-extrabold">Mentorship Recognition</h3>
-              </div>
-              <p className="mt-3 text-lg font-extrabold text-[#111827]">
-                {PROFILE.mentorship.recognition}
-              </p>
-              <p className="mt-1 text-sm font-medium text-[#0F766E] tabular-nums">
-                {PROFILE.mentorship.detail}
-              </p>
-            </div>
+              <figcaption className="flex items-center justify-between gap-3 px-2 pt-3.5 pb-1">
+                <div>
+                  <p className="text-sm font-extrabold text-[#111827]">{PROFILE.name}</p>
+                  <p className="mt-0.5 text-xs text-[#5B6675]">
+                    GTM Engineer &amp; Technical PMM
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-white px-3 py-1 font-mono text-[11px] font-medium text-[#163B5B] border border-black/[0.07]">
+                  Armenia · UTC+4
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 

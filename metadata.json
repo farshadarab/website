@@ -2,5 +2,7 @@
   "name": "Farshad Arab — GTM Engineer & Technical PMM",
   "description": "Personal portfolio of Farshad Arab, GTM Engineer and Technical Product Marketing Manager building AI agents, Clay enrichment waterfalls, and scalable B2B SaaS revenue workflows.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

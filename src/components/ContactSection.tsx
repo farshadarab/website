@@ -187,9 +187,17 @@ export function ContactSection() {
       {/* Compact Sticky Mobile Bottom Bar */}
       <div className="fixed right-0 bottom-0 left-0 z-30 border-t border-black/[0.08] bg-white/95 px-4 py-1.5 backdrop-blur-md lg:hidden">
         <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0 leading-tight">
-            <p className="truncate text-xs font-extrabold text-[#111827]">{PROFILE.name}</p>
-            <p className="truncate text-[11px] text-[#5B6675]">GTM Engineer · Technical PMM</p>
+          <div className="flex min-w-0 items-center gap-2.5">
+            <img
+              src={PROFILE.photoUrl}
+              alt=""
+              aria-hidden="true"
+              className="h-8 w-8 shrink-0 rounded-full object-cover object-[50%_18%] ring-1 ring-black/[0.1]"
+            />
+            <div className="min-w-0 leading-tight">
+              <p className="truncate text-xs font-extrabold text-[#111827]">{PROFILE.name}</p>
+              <p className="truncate text-[11px] text-[#5B6675]">GTM Engineer · Technical PMM</p>
+            </div>
           </div>
           <a
             href={buildTopicMailtoUrl(selectedTopic)}

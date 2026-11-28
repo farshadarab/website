@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Farshad Arab">
+  <rect width="64" height="64" rx="16" fill="#163B5B" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#FAF9F6" stroke-opacity="0.14" stroke-width="1.5" />
+  <text
+    x="30"
+    y="42"
+    text-anchor="middle"
+    fill="#FAF9F6"
+    font-family="Plus Jakarta Sans, Inter, system-ui, -apple-system, sans-serif"
+    font-size="27"
+    font-weight="800"
+    letter-spacing="-0.04em"
+  >
+    FA
+  </text>
+  <circle cx="51" cy="15" r="5" fill="#D94E0F" />
+</svg>

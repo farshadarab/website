@@ -20,33 +20,48 @@ export function Navbar({ onOpenResume, onJumpContact }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#FAF9F6]/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1340px] items-center justify-between gap-6 px-4 sm:px-6 lg:h-[72px]">
-        {/* Left: Clean Brand Wordmark */}
+      <div className="mx-auto flex h-16 max-w-[1340px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[74px]">
+        {/* Left: Editorial Portrait Brand Lockup */}
         <a
           href="#top"
-          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3569F6]"
+          className="group inline-flex shrink-0 items-center gap-3 whitespace-nowrap text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3569F6]"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#163B5B] font-mono text-xs font-medium text-white">
-            {PROFILE.monogram}
+          <span className="relative inline-flex h-9 w-9 shrink-0 overflow-hidden rounded-full bg-white p-[1.5px] ring-1 ring-[#163B5B]/20 shadow-xs transition-transform group-hover:scale-[1.03] sm:h-10 sm:w-10">
+            <img
+              src={PROFILE.photoUrl}
+              alt={PROFILE.name}
+              className="h-full w-full rounded-full object-cover object-[50%_18%]"
+            />
           </span>
-          <span className="text-base font-extrabold tracking-tight">{PROFILE.name}</span>
+          <span className="flex flex-col leading-tight">
+            <span className="text-[15px] font-extrabold tracking-tight text-[#111827]">
+              {PROFILE.name}
+            </span>
+            <span className="hidden text-[11px] font-medium text-[#5B6675] sm:block">
+              GTM Engineer · Technical PMM
+            </span>
+          </span>
         </a>
 
-        {/* Center: Clean Single-Line Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+        {/* Center: Header Style One — Crisp White Frosted Pill Navigation */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-1 rounded-full border border-black/[0.07] bg-white/90 px-2 py-1.5 shadow-[0_2px_10px_rgba(17,24,39,0.04)] lg:flex"
+        >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="shrink-0 whitespace-nowrap text-sm font-semibold text-[#263747] transition-colors hover:text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3569F6]"
+              className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-[#263747] transition-colors hover:bg-[#FAF9F6] hover:text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3569F6]"
             >
               {link.label}
             </a>
           ))}
+          <span className="mx-1 h-4 w-px bg-black/[0.08]" aria-hidden="true" />
           <button
             type="button"
             onClick={onOpenResume}
-            className="shrink-0 whitespace-nowrap text-sm font-semibold text-[#163B5B] underline decoration-[#163B5B]/30 underline-offset-4 transition-colors hover:decoration-[#163B5B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3569F6]"
+            className="shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-[13px] font-semibold text-[#163B5B] transition-colors hover:bg-[#F3F6FB] hover:text-[#111827] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3569F6]"
           >
             Resume
           </button>

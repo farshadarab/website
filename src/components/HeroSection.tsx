@@ -46,7 +46,7 @@ export function HeroSection({
   return (
     <section
       id="top"
-      className="clay-hero-grid relative border-b border-black/[0.06] pt-10 pb-14 sm:pt-14 sm:pb-20"
+      className="clay-hero-grid relative border-b border-black/[0.06] pt-8 pb-12 sm:pt-10 sm:pb-16"
     >
       <div className="relative mx-auto max-w-[1340px] px-4 sm:px-6">
         {/* Upper Hero Block (Floating Badges Scoped Strictly Above Bento Strip) */}
@@ -55,7 +55,7 @@ export function HeroSection({
           <div aria-hidden="true" className="pointer-events-none hidden xl:block">
             {leftCards.map((card, index) => {
               const Icon = FLOATING_ICON_MAP[card.id as keyof typeof FLOATING_ICON_MAP];
-              const leftTops = ['8%', '46%', '80%'];
+              const leftTops = ['10%', '48%', '82%'];
               return (
                 <div
                   key={card.id}
@@ -78,7 +78,7 @@ export function HeroSection({
 
             {rightCards.map((card, index) => {
               const Icon = FLOATING_ICON_MAP[card.id as keyof typeof FLOATING_ICON_MAP];
-              const rightTops = ['14%', '50%', '82%'];
+              const rightTops = ['14%', '50%', '84%'];
               return (
                 <div
                   key={card.id}
@@ -102,17 +102,26 @@ export function HeroSection({
 
           {/* Centered Editorial Hero Content */}
           <div className="mx-auto max-w-3xl text-center">
-            {/* Breadcrumb */}
-            <nav aria-label="Breadcrumb" className="text-xs font-medium text-[#5B6675]">
-              <span>{PROFILE.name}</span>
-              <span className="mx-2 text-[#9CA3AF]" aria-hidden="true">
-                /
-              </span>
-              <span>GTM Engineering &amp; Technical Product Marketing</span>
-            </nav>
+            {/* Personal Portrait Avatar + Breadcrumb */}
+            <div className="flex flex-col items-center">
+              <div className="ge-card-shadow h-16 w-16 overflow-hidden rounded-full border-2 border-white bg-white ring-1 ring-black/[0.08] sm:h-[72px] sm:w-[72px]">
+                <img
+                  src={PROFILE.photoUrl}
+                  alt={`${PROFILE.name} — ${PROFILE.role}`}
+                  className="h-full w-full object-cover object-[50%_18%]"
+                />
+              </div>
+              <nav aria-label="Breadcrumb" className="mt-3 text-xs font-medium text-[#5B6675]">
+                <span>{PROFILE.name}</span>
+                <span className="mx-2 text-[#9CA3AF]" aria-hidden="true">
+                  /
+                </span>
+                <span>GTM Engineering &amp; Technical Product Marketing</span>
+              </nav>
+            </div>
 
             {/* Two Distinct Key Tags Above H1 */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5">
               <span className="inline-flex items-center rounded-full bg-[#EEF4FF] px-3.5 py-1 text-xs font-semibold text-[#1D4ED8]">
                 {PROFILE.role}
               </span>
@@ -122,17 +131,17 @@ export function HeroSection({
             </div>
 
             {/* Crisp ExtraBold H1 */}
-            <h1 className="mt-6 text-[2rem] leading-[1.2] font-extrabold text-[#111827] sm:text-[2.75rem] lg:text-[3.15rem]">
+            <h1 className="mt-5 text-[1.95rem] leading-[1.18] font-extrabold text-[#111827] sm:text-[2.65rem] lg:text-[3rem]">
               {PROFILE.headline}
             </h1>
 
             {/* Concise 2-Line Subtitle */}
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-[1.7] text-[#4B5563] sm:text-lg">
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-[1.7] text-[#4B5563] sm:text-lg">
               {PROFILE.intro}
             </p>
 
             {/* Capsule CTA Row */}
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
               <button
                 type="button"
                 onClick={onExploreWork}
@@ -151,7 +160,7 @@ export function HeroSection({
               </button>
             </div>
 
-            <div className="mt-4">
+            <div className="mt-3.5">
               <button
                 type="button"
                 onClick={onOpenResume}
@@ -166,7 +175,7 @@ export function HeroSection({
         {/* 6-Column Overview Bento Strip */}
         <div
           aria-label="Verified overview metrics"
-          className="ge-card-shadow mt-12 overflow-hidden rounded-3xl border border-black/[0.08] bg-white"
+          className="ge-card-shadow mt-10 overflow-hidden rounded-3xl border border-black/[0.08] bg-white"
         >
           <dl className="grid grid-cols-2 divide-y divide-black/[0.06] sm:grid-cols-3 lg:grid-cols-6 lg:divide-y-0 lg:divide-x">
             {HERO_OVERVIEW_CELLS.map((cell) => (

@@ -68,6 +68,7 @@ export interface FaqItem {
 
 export const PROFILE = {
   monogram: 'FA',
+  photoUrl: './assets/aistudio/1783674539212_3d78ad28.png',
   name: 'Farshad Arab',
   role: 'GTM Engineer & Technical Product Marketing Manager',
   headline:

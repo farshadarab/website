@@ -43,13 +43,13 @@ export default function App() {
           onOpenResume={() => setResumeOpen(true)}
         />
 
+        <AboutSection onJumpContact={() => scrollToSection('contact')} />
+
         <SelectedWorkSection onSelectProject={setSelectedProject} />
 
         <CapabilitiesSection />
 
         <ExperienceSection />
-
-        <AboutSection onJumpContact={() => scrollToSection('contact')} />
 
         <FaqSection />
 

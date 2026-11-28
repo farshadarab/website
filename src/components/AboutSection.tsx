@@ -78,10 +78,9 @@ export function AboutSection({ onJumpContact }: AboutSectionProps) {
             <figure className="ge-card-shadow overflow-hidden rounded-3xl border border-black/[0.08] bg-[#FAF9F6] p-3">
               <div className="overflow-hidden rounded-2xl bg-white">
                 <img
-                  src={PROFILE.photoUrl}
+                  src={PROFILE.aboutPhotoUrl}
                   alt={`${PROFILE.name}, ${PROFILE.role}`}
-                  className="aspect-square w-full object-cover object-top"
-                  loading="lazy"
+                  className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
               <figcaption className="flex items-center justify-between gap-3 px-2 pt-3.5 pb-1">
